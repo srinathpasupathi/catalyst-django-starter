@@ -116,7 +116,7 @@ Copy `main.py`, `build.py`, `app-config.example.json` and `make_config.py`, then
 - [ ] **Database.** Data Store through the SDK, or [PostgreSQL](#postgresql-instead-of-data-store). `request.user` and the admin need PostgreSQL. Without a database, sessions can use `signed_cookies`.
 - [ ] **Linux packages.** The CLI does not run pip. The packages have to be in the upload, as Linux files. `build.py` downloads them on any system. Put the **full** list with exact versions into `requirements.txt`, because it installs with `--no-deps`. Each package needs a wheel for Linux and Python 3.13. Then add your folders to `SOURCES`.
 - [ ] **Errors in the log.** With `DEBUG = False`, Django prints no errors by default. Copy `LOGGING`.
-- [ ] **Long work.** A request has [30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/), and an idle instance is stopped. Use [Job Scheduling](https://docs.catalyst.zoho.com/en/job-scheduling/) instead of Celery or a thread.
+- [ ] **Long work.** A request has [30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/) by default, and an idle instance is stopped. Use [Job Scheduling](https://docs.catalyst.zoho.com/en/job-scheduling/) instead of Celery or a thread.
 
 ## Data Store with the SDK
 
@@ -172,6 +172,10 @@ Everybody with the address can read the names. Everybody with the team code can 
 - **You want the whole of Django,** with models and the admin, and no database outside Catalyst.
 - **You need only a small JSON API.** A [function](https://docs.catalyst.zoho.com/en/serverless/help/functions/introduction/) is less work.
 - **You need WebSockets or async views at scale.** Waitress is a WSGI server.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 

@@ -34,7 +34,7 @@ Never pick an organization or project for the user. A deploy replaces the variab
 - Files written by the app do not last and are not shared between instances.
 - The CLI does not run pip. `requirements.txt` has to list every package, because the build uses `--no-deps`.
 - `initialize()` needs the request as `req=` and a scope. Make a new app object for each request.
-- Numbers come back from Data Store as text. Query rows are wrapped in the table name. `LIMIT` starts at 1, and a query returns 300 rows at most.
+- Numbers come back from Data Store as text. Query rows are wrapped in the table name. `LIMIT` starts at 1, and a query returns 300 rows at most by default.
 - `INVALID_ID` can mean a missing row or a missing table.
 - ZCQL `=` ignores upper and lower case, unique columns do not. `duty_day` is a number, so this does not matter here.
 - AppSail refuses variables named `API_KEY`, `CATALYST_...` and `X_ZOHO_...`.
@@ -50,3 +50,7 @@ Never pick an organization or project for the user. A deploy replaces the variab
 - Check lengths in `forms.py`, below the column length.
 - Log `code` and `status_code` of an SDK error, never the whole error.
 - No SQLite and no uploads on the local disk.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
