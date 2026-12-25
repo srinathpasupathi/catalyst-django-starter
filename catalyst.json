@@ -1,0 +1,8 @@
+{
+  "appsail": [
+    {
+      "name": "django-starter",
+      "source": "django_app"
+    }
+  ]
+}

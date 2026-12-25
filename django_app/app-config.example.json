@@ -1,0 +1,14 @@
+{
+  "command": "python3 -u main.py",
+  "stack": "python_3_13",
+  "build_path": "./build",
+  "memory": 512,
+  "env_variables": {
+    "SECRET_KEY": "replace-me",
+    "TEAM_CODE": "replace-me",
+    "APP_HOSTS": ""
+  },
+  "scripts": {
+    "predeploy": "python build.py"
+  }
+}

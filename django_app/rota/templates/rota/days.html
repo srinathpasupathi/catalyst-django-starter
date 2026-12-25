@@ -1,0 +1,41 @@
+{% load static %}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Who opens the office?</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{% static 'rota/style.css' %}">
+  </head>
+  <body>
+    <main>
+      <h1>Who opens the office?</h1>
+      {% if rows is None %}
+        <p class="error" role="alert">The list cannot be loaded right now. Please try again in a moment.</p>
+      {% else %}
+        <table>
+          <thead><tr><th scope="col">Day</th><th scope="col">Who</th></tr></thead>
+          <tbody>
+            {% for day, name in rows %}
+              <tr><th scope="row">{{ day|date:"l j F" }}</th><td>{% if name %}{{ name }}{% else %}<span class="free">free</span>{% endif %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+      <h2>Take a day</h2>
+      <form method="post" action="{% url 'days' %}">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<p class="error" role="alert">{{ form.non_field_errors.0 }}</p>{% endif %}
+        {% for field in form %}
+          <div>
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}<p class="error" id="{{ field.id_for_label }}_error">{{ field.errors.0 }}</p>{% endif %}
+          </div>
+        {% endfor %}
+        <p class="quiet">Everybody with the link can see the names.</p>
+        <button>Take this day</button>
+      </form>
+    </main>
+  </body>
+</html>

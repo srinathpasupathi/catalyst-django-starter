@@ -1,0 +1,20 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest
+      # The build must run with nothing but what is inside it (-S: no other packages).
+      - run: python django_app/build.py
+      - run: test -f staticfiles/staticfiles.json && python -S -c "import main"
+        working-directory: django_app/build
+        env:
+          SECRET_KEY: only-for-this-check-only-for-this-check-only-for-this-check

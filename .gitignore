@@ -1,0 +1,13 @@
+.catalystrc
+.build/
+django_app/build/
+django_app/staticfiles/
+node_modules/
+*.log
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+# Has your keys in it
+django_app/app-config.json
+REPO.json
