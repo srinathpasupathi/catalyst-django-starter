@@ -173,6 +173,15 @@ Everybody with the address can read the names. Everybody with the team code can 
 - **You need only a small JSON API.** A [function](https://docs.catalyst.zoho.com/en/serverless/help/functions/introduction/) is less work.
 - **You need WebSockets or async views at scale.** Waitress is a WSGI server.
 
+## Related examples
+
+- [catalyst-flask-starter](https://github.com/srinathpasupathi/catalyst-flask-starter): deploy a Flask app, or move your own
+- [catalyst-express-starter](https://github.com/srinathpasupathi/catalyst-express-starter): deploy an Express app, or move your own
+- [catalyst-spring-boot-starter](https://github.com/srinathpasupathi/catalyst-spring-boot-starter): deploy a Spring Boot app, or move your own
+- [catalyst-crud-quickstart](https://github.com/srinathpasupathi/catalyst-crud-quickstart): start here: the smallest REST API with a database
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
+
 ## License
 
 [MIT](LICENSE)
