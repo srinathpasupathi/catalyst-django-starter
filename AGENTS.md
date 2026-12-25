@@ -29,7 +29,7 @@ Never pick an organization or project for the user. A deploy replaces the variab
 - Data Store has no Django database backend. No models, migrations, admin, `django.contrib.auth` or database sessions without PostgreSQL.
 - AppSail forwards bodies in chunks, without `Content-Length`. Django reads them as empty, unless the server adds the length. Waitress does, Gunicorn does not.
 - HTTPS ends at the proxy. Django sees `http`, and the host as `NAME:443`. The `Origin` header of a browser has no `:443`, so `settings.py` takes it off.
-- A project can have 5 AppSail services.
+- By default, a project can have 5 AppSail services.
 - PostgreSQL is described in README.md, but not tested.
 - Files written by the app do not last and are not shared between instances.
 - The CLI does not run pip. `requirements.txt` has to list every package, because the build uses `--no-deps`.

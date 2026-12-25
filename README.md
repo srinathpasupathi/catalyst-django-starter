@@ -60,7 +60,7 @@ The quickest way is to open the folder in a coding agent and paste the prompt fr
 
    On Windows, use `py -3.13 -m venv .venv` and then `.venv\Scripts\activate`.
 
-3. **Deploy.** A project can have [5 AppSail services](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/#key-points-to-remember). With 5 already there, the deploy stops with `HTTP Error: 403, You have reached the max limit`. Keep the virtual environment active, because the build uses it. Keep the existing `catalyst.json` if the CLI asks.
+3. **Deploy.** By default, a project can have [5 AppSail services](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/#key-points-to-remember). With 5 already there, the deploy stops with `HTTP Error: 403, You have reached the max limit`. Keep the virtual environment active, because the build uses it. Check afterwards that the content of `catalyst.json` is unchanged. The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
 
    ```sh
    catalyst init --org YOUR_ORG_ID -p YOUR_PROJECT_ID -ni
@@ -104,7 +104,7 @@ python test/run_local.py    # http://127.0.0.1:9000, the team code is in the out
 
 Copy `main.py`, `build.py`, `app-config.example.json` and `make_config.py`, then go through these points.
 
-- [ ] **Port.** AppSail gives the port in `X_ZOHO_CATALYST_LISTEN_PORT`. Listen on it, on `0.0.0.0`, [within 10 seconds](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/). Do not run migrations at the start.
+- [ ] **Port.** AppSail gives the port in `X_ZOHO_CATALYST_LISTEN_PORT`. Listen on it, on `0.0.0.0`, [within 10 seconds](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/) by default. Do not run migrations at the start.
 - [ ] **A real server.** `manage.py runserver` is [not meant for production](https://docs.djangoproject.com/en/6.1/ref/django-admin/#runserver). `main.py` starts Waitress with `config.wsgi`. Change that name to yours.
 - [ ] **Bodies without `Content-Length`.** AppSail forwards a request body in chunks, without that header (measured). Django then takes the body as empty: a form fails with "CSRF token missing", and `request.body` is `b""`. The same happens with Gunicorn. Waitress collects the chunks and adds the length, so it works. Set `max_request_body_size` to the largest upload you accept.
 - [ ] **`ALLOWED_HOSTS`.** Use the full host name of your app. Do not use `*` or `.catalystappsail.com`, because other people's apps have names there too.
